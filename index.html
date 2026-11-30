@@ -4,669 +4,802 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fretado UFABC — Links Úteis</title>
-  <meta name="description" content="Árvore de links oficiais com horários, itinerários, regras e serviços do Fretado UFABC." />
-  <style>
-    :root {
-      --ufabc-green: #006633;
-      --ufabc-green-dark: #004d26;
-      --ufabc-green-light: #e8f5ee;
-      --ufabc-gold: #d4a017;
-      --bg-gradient-start: #f2f7f4;
-      --bg-gradient-end: #e3efe8;
-      --card-bg: #ffffff;
-      --text-main: #1a241f;
-      --text-muted: #52635a;
-      --border-color: #d6e4dc;
-      --shadow-sm: 0 2px 8px rgba(0, 77, 38, 0.06);
-      --shadow-md: 0 8px 24px rgba(0, 77, 38, 0.10);
-      --radius: 16px;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: linear-gradient(160deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 24px 16px 48px;
-      line-height: 1.5;
-    }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            ufabc: {
+              dark: '#006633',
+              medium: '#008542',
+              light: '#e6f4ec',
+              yellow: '#FFCC00',
+              yellowSoft: '#FFFBEB',
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .badge-ufabc {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--ufabc-green);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .avatar-circle {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--ufabc-green), var(--ufabc-green-dark));
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: var(--shadow-md);
-      border: 3px solid #fff;
-    }
-
-    .header h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--ufabc-green-dark);
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    /* Link Cards */
-    .links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .link-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: stretch;
-      overflow: hidden;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--ufabc-green);
-    }
-
-    .link-main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 12px 14px 16px;
-      text-decoration: none;
-      color: inherit;
-      min-width: 0;
-    }
-
-    .link-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--ufabc-green-light);
-      color: var(--ufabc-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .link-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .link-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    .link-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .link-domain {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ufabc-green);
-      background: var(--ufabc-green-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: none;
-      border-left: 1px solid var(--border-color);
-      padding: 0 14px;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      transition: background 0.15s ease, color 0.15s ease;
-      flex-shrink: 0;
-    }
-
-    .copy-btn:hover {
-      background: var(--ufabc-green-light);
-      color: var(--ufabc-green-dark);
-    }
-
-    .copy-btn svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    /* Info Box */
-    .info-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--ufabc-gold);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .info-card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .info-list li {
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .info-list li::before {
-      content: "•";
-      color: var(--ufabc-green);
-      font-weight: 900;
-      position: absolute;
-      left: 4px;
-    }
-
-    /* QR Code Card */
-    .qr-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
-    }
-
-    .qr-card h2 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--ufabc-green-dark);
-      margin-bottom: 6px;
-    }
-
-    .qr-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .preview-banner {
-      display: none;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.8rem;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .url-input-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .url-input-group input {
-      flex: 1;
-      padding: 9px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      font-size: 0.84rem;
-      color: var(--text-main);
-      outline: none;
-      min-width: 0;
-    }
-
-    .url-input-group input:focus {
-      border-color: var(--ufabc-green);
-    }
-
-    .qr-wrapper {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      background: #fff;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
-      margin-bottom: 14px;
-    }
-
-    #qr-image {
-      width: 210px;
-      height: 210px;
-      display: block;
-      border-radius: 6px;
-    }
-
-    .qr-url-caption {
-      margin-top: 8px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      max-width: 220px;
-      word-break: break-all;
-    }
-
-    .qr-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--ufabc-green);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--ufabc-green-dark);
-    }
-
-    .btn-secondary {
-      background: var(--ufabc-green-light);
-      color: var(--ufabc-green-dark);
-    }
-
-    .btn-secondary:hover {
-      background: #d4ebde;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #1a241f;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      z-index: 999;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-  </style>
+  <!-- Biblioteca QRCode.js via CDN confiável -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
-<body>
-  <main class="container">
-    <header class="header">
-      <div class="badge-ufabc">UFABC • Transporte Intercampi</div>
-      <div class="avatar-circle" aria-hidden="true">🚌</div>
-      <h1>Fretado UFABC</h1>
-      <p>Acesso rápido aos horários, itinerários, normas de embarque e canais oficiais de transporte.</p>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen selection:bg-ufabc-yellow/40 selection:text-ufabc-dark">
+
+  <!-- Faixa superior com as cores oficiais da UFABC -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-ufabc-dark via-ufabc-yellow to-ufabc-medium"></div>
+
+  <!-- Container Principal (Mobile-first) -->
+  <main class="w-full max-w-[520px] mx-auto px-4 py-8 sm:py-10">
+
+    <!-- Cabeçalho -->
+    <header class="text-center mb-7">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ufabc-light text-ufabc-dark text-xs font-semibold tracking-wide uppercase mb-4 border border-ufabc-medium/20">
+        <span class="w-2 h-2 rounded-full bg-ufabc-medium"></span>
+        Transporte Intercampi UFABC
+      </div>
+
+      <!-- Ícone de Ônibus -->
+      <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-ufabc-dark to-ufabc-medium text-ufabc-yellow flex items-center justify-center shadow-lg shadow-ufabc-dark/20 ring-4 ring-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 6v6" />
+          <path d="M15 6v6" />
+          <path d="M2 12h19.6" />
+          <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+          <circle cx="7" cy="18" r="2" />
+          <path d="M9 18h5" />
+          <circle cx="16" cy="18" r="2" />
+        </svg>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-ufabc-dark tracking-tight">
+        Fretado UFABC — Links Úteis
+      </h1>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Todos os portais oficiais, horários, rotas e avisos do transporte intercampi em um só lugar.
+      </p>
     </header>
 
-    <section class="links-list" aria-label="Links principais do Fretado UFABC">
-      <!-- Link 1 -->
-      <article class="link-card">
-        <a class="link-main" href="https://pu.ufabc.edu.br/transportes/fretado" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">🕒</div>
-          <div class="link-info">
-            <div class="link-title">Horários e Itinerários Oficiais</div>
-            <div class="link-desc">Grade completa entre Santo André, SBC e Estação</div>
-            <span class="link-domain">pu.ufabc.edu.br/transportes/fretado</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://pu.ufabc.edu.br/transportes/fretado', 'Link dos horários copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
-        </button>
-      </article>
+    <!-- Árvore de Links Reais e Clicáveis -->
+    <section aria-label="Lista de links úteis do Fretado UFABC" class="space-y-3 mb-7">
 
-      <!-- Link 2 -->
-      <article class="link-card">
-        <a class="link-main" href="https://www.ufabc.edu.br/vida-no-campus/transportes" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">🗺️</div>
-          <div class="link-info">
-            <div class="link-title">Guia de Transportes — Vida no Campus</div>
-            <div class="link-desc">Informações gerais de acesso aos campi SA e SBC</div>
-            <span class="link-domain">ufabc.edu.br/vida-no-campus/transportes</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://www.ufabc.edu.br/vida-no-campus/transportes', 'Link do guia copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+      <!-- 1. Horários e Itinerários Oficiais (PU) - Destaque -->
+      <a href="https://pu.ufabc.edu.br/horarios-dos-onibus-old"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-ufabc-dark to-ufabc-medium text-white shadow-md shadow-ufabc-dark/20 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 border border-ufabc-dark">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-yellow text-ufabc-dark flex items-center justify-center shrink-0 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-bold text-sm sm:text-base leading-snug">
+            Horários e Itinerários Oficiais (PU)
+          </h2>
+          <p class="text-xs text-emerald-50/90 mt-0.5 leading-snug">
+            Grade oficial de linhas, rotas e horários (SA ↔ SBC e Estações)
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-yellow truncate max-w-full">
+            pu.ufabc.edu.br/horarios-dos-onibus
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://pu.ufabc.edu.br/horarios-dos-onibus"
+                title="Copiar link"
+                aria-label="Copiar link de Horários e Itinerários Oficiais"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
         </button>
-      </article>
+      </a>
 
-      <!-- Link 3 -->
-      <article class="link-card">
-        <a class="link-main" href="https://sig.ufabc.edu.br/sigaa/" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">🪪</div>
-          <div class="link-info">
-            <div class="link-title">SIGAA — Comprovante de Vínculo</div>
-            <div class="link-desc">Emita seu atestado de matrícula para apresentar no embarque</div>
-            <span class="link-domain">sig.ufabc.edu.br/sigaa</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://sig.ufabc.edu.br/sigaa/', 'Link do SIGAA copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+      <!-- 2. Prefeitura Universitária (PU UFABC) -->
+      <a href="https://pu.ufabc.edu.br/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-ufabc-light/40 border border-slate-200 hover:border-ufabc-medium/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-light text-ufabc-dark flex items-center justify-center shrink-0 group-hover:bg-ufabc-dark group-hover:text-ufabc-yellow transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l8-4v18" />
+            <path d="M19 21V11l-6-4" />
+            <path d="M9 9v.01" />
+            <path d="M9 12v.01" />
+            <path d="M9 15v.01" />
+            <path d="M9 18v.01" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+            Prefeitura Universitária (PU UFABC)
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+            Portal de serviços, infraestrutura e comunicados sobre o transporte
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-medium truncate max-w-full">
+            pu.ufabc.edu.br
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://pu.ufabc.edu.br/"
+                title="Copiar link"
+                aria-label="Copiar link da Prefeitura Universitária"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-ufabc-light text-slate-500 hover:text-ufabc-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
         </button>
-      </article>
+      </a>
 
-      <!-- Link 4 -->
-      <article class="link-card">
-        <a class="link-main" href="https://servicos.ufabc.edu.br/" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">🛠️</div>
-          <div class="link-info">
-            <div class="link-title">Central de Serviços UFABC</div>
-            <div class="link-desc">Ocorrências, sugestões e achados e perdidos nos ônibus</div>
-            <span class="link-domain">servicos.ufabc.edu.br</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://servicos.ufabc.edu.br/', 'Link da Central de Serviços copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+      <!-- 3. UFABC Next (Horários e App) -->
+      <a href="https://ufabcnext.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-ufabc-light/40 border border-slate-200 hover:border-ufabc-medium/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-light text-ufabc-dark flex items-center justify-center shrink-0 group-hover:bg-ufabc-dark group-hover:text-ufabc-yellow transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+            UFABC Next (Horários e App)
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+            Consulta rápida da comunidade estudantil para horários do fretado
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-medium truncate max-w-full">
+            ufabcnext.com
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://ufabcnext.com/"
+                title="Copiar link"
+                aria-label="Copiar link do UFABC Next"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-ufabc-light text-slate-500 hover:text-ufabc-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
         </button>
-      </article>
+      </a>
 
-      <!-- Link 5 -->
-      <article class="link-card">
-        <a class="link-main" href="https://www.ufabc.edu.br/noticias" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">📢</div>
-          <div class="link-info">
-            <div class="link-title">Avisos e Comunicados Oficiais</div>
-            <div class="link-desc">Alterações de operação em feriados, obras e recessos</div>
-            <span class="link-domain">ufabc.edu.br/noticias</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://www.ufabc.edu.br/noticias', 'Link de avisos copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+      <!-- 4. Campi Santo André e São Bernardo -->
+      <a href="https://www.ufabc.edu.br/a-ufabc/campi"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-ufabc-light/40 border border-slate-200 hover:border-ufabc-medium/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-light text-ufabc-dark flex items-center justify-center shrink-0 group-hover:bg-ufabc-dark group-hover:text-ufabc-yellow transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+            Campi Santo André e São Bernardo
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+            Endereços, mapas e informações de acesso aos dois campi
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-medium truncate max-w-full">
+            ufabc.edu.br/a-ufabc/campi
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://www.ufabc.edu.br/a-ufabc/campi"
+                title="Copiar link"
+                aria-label="Copiar link dos Campi UFABC"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-ufabc-light text-slate-500 hover:text-ufabc-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
         </button>
-      </article>
+      </a>
 
-      <!-- Link 6 -->
-      <article class="link-card">
-        <a class="link-main" href="https://scapub.sbe.sptrans.com.br/sa/acessoPublico/index.action" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">💳</div>
-          <div class="link-info">
-            <div class="link-title">SPTrans — Bilhete Único Estudante</div>
-            <div class="link-desc">Consulta e solicitação da cota estudantil em São Paulo</div>
-            <span class="link-domain">scapub.sbe.sptrans.com.br</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://scapub.sbe.sptrans.com.br/sa/acessoPublico/index.action', 'Link da SPTrans copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+      <!-- 5. Notícias e Avisos Oficiais -->
+      <a href="https://www.ufabc.edu.br/noticias"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-ufabc-light/40 border border-slate-200 hover:border-ufabc-medium/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-light text-ufabc-dark flex items-center justify-center shrink-0 group-hover:bg-ufabc-dark group-hover:text-ufabc-yellow transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+            Notícias e Avisos Oficiais
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+            Comunicados sobre alterações de rotina, feriados e eventos
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-medium truncate max-w-full">
+            ufabc.edu.br/noticias
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://www.ufabc.edu.br/noticias"
+                title="Copiar link"
+                aria-label="Copiar link de Notícias e Avisos Oficiais"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-ufabc-light text-slate-500 hover:text-ufabc-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
         </button>
-      </article>
+      </a>
 
-      <!-- Link 7 -->
-      <article class="link-card">
-        <a class="link-main" href="https://www.emtu.sp.gov.br/" target="_blank" rel="noopener noreferrer">
-          <div class="link-icon">🚏</div>
-          <div class="link-info">
-            <div class="link-title">EMTU — Linhas Intermunicipais ABC</div>
-            <div class="link-desc">Alternativas de ônibus intermunicipais entre SA, SBC e SP</div>
-            <span class="link-domain">emtu.sp.gov.br</span>
-          </div>
-        </a>
-        <button class="copy-btn" type="button" onclick="copyText('https://www.emtu.sp.gov.br/', 'Link da EMTU copiado!')" title="Copiar link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+      <!-- 6. Fale Conosco / Contato PU -->
+      <a href="https://pu.ufabc.edu.br/fale-conosco"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-ufabc-light/40 border border-slate-200 hover:border-ufabc-medium/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-light text-ufabc-dark flex items-center justify-center shrink-0 group-hover:bg-ufabc-dark group-hover:text-ufabc-yellow transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+            Fale Conosco / Contato PU
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+            Canal direto para dúvidas, sugestões e relatos sobre o fretado
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-medium truncate max-w-full">
+            pu.ufabc.edu.br/fale-conosco
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://pu.ufabc.edu.br/fale-conosco"
+                title="Copiar link"
+                aria-label="Copiar link de Fale Conosco PU"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-ufabc-light text-slate-500 hover:text-ufabc-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
         </button>
-      </article>
+      </a>
+
+      <!-- 7. Portal Principal UFABC -->
+      <a href="https://www.ufabc.edu.br/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="group flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-ufabc-light/40 border border-slate-200 hover:border-ufabc-medium/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <div class="w-11 h-11 rounded-xl bg-ufabc-light text-ufabc-dark flex items-center justify-center shrink-0 group-hover:bg-ufabc-dark group-hover:text-ufabc-yellow transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-semibold text-slate-900 text-sm sm:text-base leading-snug">
+            Portal Principal UFABC
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+            Site oficial da Universidade Federal do ABC
+          </p>
+          <span class="inline-block mt-1.5 text-[11px] font-medium text-ufabc-medium truncate max-w-full">
+            ufabc.edu.br
+          </span>
+        </div>
+        <button type="button"
+                data-copy-url="https://www.ufabc.edu.br/"
+                title="Copiar link"
+                aria-label="Copiar link do Portal Principal UFABC"
+                class="btn-copy-item shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-ufabc-light text-slate-500 hover:text-ufabc-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </a>
+
     </section>
 
-    <!-- Dicas Rápidas -->
-    <section class="info-card" aria-label="Dicas rápidas de utilização">
-      <h2>💡 Dicas Rápidas para o Embarque</h2>
-      <ul class="info-list">
-        <li><strong>Documento obrigatório:</strong> tenha em mãos documento oficial com foto e vínculo ativo (carteirinha UFABC ou atestado do SIGAA).</li>
-        <li><strong>Antecedência:</strong> chegue ao ponto pelo menos 10 minutos antes nos horários de pico (início e fim dos turnos).</li>
-        <li><strong>Lotação:</strong> o embarque respeita a ordem da fila e o limite de passageiros sentado/em pé estabelecido pela Prefeitura Universitária.</li>
+    <!-- Card de Dicas Rápidas -->
+    <section aria-labelledby="dicas-titulo" class="mb-7 rounded-2xl bg-ufabc-yellowSoft border border-ufabc-yellow/70 p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg bg-ufabc-yellow text-ufabc-dark flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </span>
+        <h2 id="dicas-titulo" class="text-sm sm:text-base font-bold text-ufabc-dark">
+          Dicas Rápidas para usar o Fretado
+        </h2>
+      </div>
+
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+        <li class="flex items-start gap-2">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ufabc-medium shrink-0"></span>
+          <span><strong>Identificação:</strong> tenha sempre em mãos o <strong>RA / carteirinha</strong> ou documento oficial com foto para apresentar ao embarcar.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ufabc-medium shrink-0"></span>
+          <span><strong>Antecedência:</strong> chegue aos pontos com <strong>5 a 10 minutos</strong> de antecedência, principalmente nos horários de pico.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ufabc-medium shrink-0"></span>
+          <span><strong>Sentido correto:</strong> confira a placa do ônibus antes de embarcar (<strong>SA ↔ SBC / Estação Santo André / Terminal Leste</strong>).</span>
+        </li>
       </ul>
     </section>
 
-    <!-- QR Code Card -->
-    <section class="qr-card" aria-label="Compartilhar via QR Code">
-      <h2>📲 Compartilhe esta Árvore de Links</h2>
-      <p>Escaneie o QR Code ou baixe a imagem para divulgar nos grupos da UFABC.</p>
-
-      <div id="preview-banner" class="preview-banner">
-        <strong>Modo local/preview detectado:</strong> assim que publicar no GitHub Pages, o QR Code usará automaticamente o endereço público do site (ou cole o link abaixo para gerar agora).
+    <!-- Seção de QR Code Inteligente -->
+    <section aria-labelledby="qrcode-titulo" class="rounded-3xl bg-white border border-slate-200 shadow-lg shadow-slate-200/70 overflow-hidden">
+      <!-- Topo do Cartão -->
+      <div class="bg-gradient-to-r from-ufabc-dark to-ufabc-medium px-5 py-4 text-white flex items-center justify-between gap-2">
+        <div>
+          <h2 id="qrcode-titulo" class="text-base sm:text-lg font-bold leading-tight">
+            QR Code desta Página
+          </h2>
+          <p class="text-xs text-emerald-100 mt-0.5">
+            Compartilhe o acesso rápido com a comunidade UFABC
+          </p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-ufabc-yellow text-ufabc-dark text-[11px] font-bold uppercase tracking-wide shrink-0">
+          QR Code
+        </span>
       </div>
 
-      <div class="url-input-group">
-        <input type="url" id="qr-url-input" placeholder="https://seu-usuario.github.io/FretadoUFABC/" aria-label="URL para o QR Code" />
-        <button class="btn btn-secondary" type="button" onclick="updateQRFromInput()">Atualizar</button>
-      </div>
+      <div class="p-5 sm:p-6">
+        <!-- Aviso de Modo Preview/Local (exibido apenas quando não está hospedado) -->
+        <div id="preview-warning" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-50 border border-ufabc-yellow text-amber-950 text-xs sm:text-sm leading-relaxed">
+          <div class="flex items-start gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <div>
+              <p class="font-bold text-amber-900">Modo de visualização local/preview detectado</p>
+              <p class="mt-0.5 text-xs text-amber-800">
+                Esta página ainda não está em um endereço público. Baixe o arquivo <strong>index.html</strong> no rodapé, publique gratuitamente (ex.: Netlify Drop ou GitHub Pages) e cole o link abaixo para gerar o QR Code definitivo.
+              </p>
+            </div>
+          </div>
+        </div>
 
-      <div class="qr-wrapper">
-        <img id="qr-image" alt="QR Code para acessar a página Fretado UFABC" crossorigin="anonymous" />
-        <div id="qr-url-caption" class="qr-url-caption"></div>
-      </div>
+        <!-- Campo de URL (para modo preview ou edição manual) -->
+        <div id="custom-url-container" class="hidden mb-4">
+          <label for="published-url-input" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Cole aqui o link publicado da sua página:
+          </label>
+          <div class="flex gap-2">
+            <input
+              type="url"
+              id="published-url-input"
+              spellcheck="false"
+              placeholder="https://seu-site.netlify.app"
+              class="flex-1 min-w-0 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ufabc-medium/40 focus:border-ufabc-medium transition-all"
+            />
+            <button
+              type="button"
+              id="btn-generate-qr"
+              class="px-4 py-2.5 rounded-xl bg-ufabc-dark hover:bg-ufabc-medium text-white text-xs sm:text-sm font-semibold shrink-0 transition-colors"
+            >
+              Gerar
+            </button>
+          </div>
+        </div>
 
-      <div class="qr-actions">
-        <button class="btn btn-primary" type="button" onclick="downloadQR()">⬇️ Baixar QR Code (PNG)</button>
-        <button class="btn btn-secondary" type="button" onclick="copyCurrentURL()">🔗 Copiar Link da Página</button>
+        <!-- Área de Exibição do QR Code -->
+        <div id="qr-display-wrapper" class="flex flex-col items-center justify-center mb-5">
+          <div class="p-4 bg-white rounded-2xl border-2 border-dashed border-ufabc-medium/30 shadow-inner flex items-center justify-center min-w-[232px] min-h-[232px]">
+            <!-- Container onde o QRCode.js ou a imagem de fallback será renderizada -->
+            <div id="qrcode-container" class="flex items-center justify-center"></div>
+            <!-- Estado vazio (enquanto o usuário não cola o link no modo preview) -->
+            <div id="qr-empty-state" class="hidden text-center px-4 py-6 max-w-[200px]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto text-slate-300 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <path d="M14 14h3v3h-3z" />
+                <path d="M17 17h4v4h-4z" />
+                <path d="M14 20h1" />
+                <path d="M20 14h1" />
+              </svg>
+              <p class="text-xs text-slate-400">
+                Cole a URL publicada acima para gerar o QR Code aqui.
+              </p>
+            </div>
+          </div>
+
+          <!-- Exibição do link ativo no QR Code -->
+          <p id="active-qr-url" class="mt-2.5 text-[11px] font-mono text-slate-500 text-center break-all max-w-full px-2"></p>
+        </div>
+
+        <!-- Botões de Ação do QR Code -->
+        <div id="qr-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            id="btn-download-qr"
+            disabled
+            class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-ufabc-dark hover:bg-ufabc-medium disabled:opacity-45 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm shadow-sm active:scale-[0.99] transition-all"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-ufabc-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Baixar QR Code (PNG)
+          </button>
+
+          <button
+            type="button"
+            id="btn-copy-page-link"
+            disabled
+            class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-ufabc-light hover:bg-ufabc-yellowSoft disabled:opacity-45 disabled:cursor-not-allowed text-ufabc-dark border border-ufabc-medium/25 font-semibold text-xs sm:text-sm active:scale-[0.99] transition-all"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            Copiar link da página
+          </button>
+        </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <p>Página informativa independente • Comunidade UFABC</p>
+    <!-- Rodapé e Exportação para Publicação (visível em modo preview/local) -->
+    <footer class="mt-8 text-center">
+      <div id="export-html-box" class="hidden mb-5 p-4 rounded-2xl bg-slate-100 border border-slate-200">
+        <p class="text-xs text-slate-600 mb-3">
+          Quer colocar esta página no ar agora? Baixe o arquivo pronto e arraste no <strong>Netlify Drop</strong> ou suba no <strong>GitHub Pages</strong>.
+        </p>
+        <button
+          type="button"
+          id="btn-download-html"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm active:scale-[0.99] transition-all"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-ufabc-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Baixar index.html pronto para publicar
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Fretado UFABC • Árvore de Links Úteis
+      </p>
     </footer>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Toast de Feedback -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-ufabc-dark text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-ufabc-yellow/50 whitespace-nowrap">
+    Link copiado!
+  </div>
 
+  <!-- Lógica da Aplicação -->
   <script>
-    const urlInput = document.getElementById('qr-url-input');
-    const qrImage = document.getElementById('qr-image');
-    const qrCaption = document.getElementById('qr-url-caption');
-    const previewBanner = document.getElementById('preview-banner');
+    (function () {
+      const previewWarning = document.getElementById('preview-warning');
+      const customUrlContainer = document.getElementById('custom-url-container');
+      const publishedUrlInput = document.getElementById('published-url-input');
+      const btnGenerateQr = document.getElementById('btn-generate-qr');
+      const qrcodeContainer = document.getElementById('qrcode-container');
+      const qrEmptyState = document.getElementById('qr-empty-state');
+      const activeQrUrlEl = document.getElementById('active-qr-url');
+      const btnDownloadQr = document.getElementById('btn-download-qr');
+      const btnCopyPageLink = document.getElementById('btn-copy-page-link');
+      const exportHtmlBox = document.getElementById('export-html-box');
+      const btnDownloadHtml = document.getElementById('btn-download-html');
+      const toastEl = document.getElementById('toast');
 
-    function isPublicWebUrl(url) {
-      return /^https?:\/\//i.test(url) &&
-        !url.includes('localhost') &&
-        !url.includes('127.0.0.1') &&
-        !url.includes('googleusercontent.com');
-    }
+      let toastTimer = null;
+      let currentQrUrl = '';
+      let usingFallbackImage = false;
+      let fallbackImgUrl = '';
 
-    function setQRCode(targetUrl) {
-      const cleanUrl = (targetUrl || '').trim() || 'https://pu.ufabc.edu.br/transportes/fretado';
-      urlInput.value = cleanUrl;
-      qrCaption.textContent = cleanUrl;
-      const encoded = encodeURIComponent(cleanUrl);
-      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&color=004d26&bgcolor=ffffff&data=${encoded}`;
-    }
-
-    function updateQRFromInput() {
-      const val = urlInput.value.trim();
-      if (!val) {
-        showToast('Digite ou cole um link válido.');
-        return;
+      /**
+       * Exibe uma notificação discreta (toast) na parte inferior da tela.
+       */
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 2400);
       }
-      setQRCode(val);
-      showToast('QR Code atualizado!');
-    }
 
-    function copyText(text, message) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(message || 'Copiado!');
-        }).catch(() => fallbackCopy(text, message));
-      } else {
-        fallbackCopy(text, message);
+      /**
+       * Copia texto para a área de transferência de forma compatível com iFrames.
+       */
+      function copyTextToClipboard(text, successMessage) {
+        if (!text) return;
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          tempArea.setSelectionRange(0, tempArea.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          if (ok) {
+            showToast(successMessage || 'Link copiado!');
+          } else {
+            showToast('Não foi possível copiar automaticamente.');
+          }
+        } catch (err) {
+          showToast('Erro ao copiar o link.');
+        }
       }
-    }
 
-    function fallbackCopy(text, message) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast(message || 'Copiado!');
-      } catch (e) {
-        showToast('Não foi possível copiar automaticamente.');
+      /**
+       * Verifica se a URL atual é um endereço público real (e não preview/local/sandbox).
+       */
+      function isPublicUrl(urlString) {
+        if (!urlString) return false;
+        const lower = urlString.toLowerCase();
+
+        // Protocolos não públicos
+        if (
+          lower.startsWith('about:') ||
+          lower.startsWith('blob:') ||
+          lower.startsWith('file:') ||
+          lower.startsWith('data:')
+        ) {
+          return false;
+        }
+
+        // Precisa ser http:// ou https://
+        if (!lower.startsWith('http://') && !lower.startsWith('https://')) {
+          return false;
+        }
+
+        try {
+          const parsed = new URL(urlString);
+          const host = parsed.hostname.toLowerCase();
+
+          // Hosts locais ou temporários de sandbox/preview
+          const blockedPatterns = [
+            'localhost',
+            '127.0.0.1',
+            '0.0.0.0',
+            'googleusercontent.com',
+            'usercontent.goog',
+            'webcontainer',
+            'stackblitz',
+            'codesandbox',
+            'srcdoc',
+          ];
+
+          for (let i = 0; i < blockedPatterns.length; i++) {
+            if (host === blockedPatterns[i] || host.includes(blockedPatterns[i])) {
+              return false;
+            }
+          }
+
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
-      document.body.removeChild(temp);
-    }
 
-    function copyCurrentURL() {
-      copyText(urlInput.value.trim(), 'Link da página copiado!');
-    }
+      /**
+       * Renderiza o QR Code usando QRCode.js ou fallback automático via api.qrserver.com.
+       */
+      function renderQRCode(targetUrl) {
+        const cleanUrl = (targetUrl || '').trim();
+        qrcodeContainer.innerHTML = '';
+        usingFallbackImage = false;
+        fallbackImgUrl = '';
 
-    async function downloadQR() {
-      try {
-        const response = await fetch(qrImage.src);
-        const blob = await response.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = 'qrcode-fretado-ufabc.png';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
-        showToast('QR Code baixado!');
-      } catch (err) {
-        window.open(qrImage.src, '_blank');
-        showToast('Abrindo imagem do QR Code...');
+        if (!cleanUrl) {
+          currentQrUrl = '';
+          qrEmptyState.classList.remove('hidden');
+          activeQrUrlEl.textContent = '';
+          btnDownloadQr.disabled = true;
+          btnCopyPageLink.disabled = true;
+          return;
+        }
+
+        qrEmptyState.classList.add('hidden');
+        currentQrUrl = cleanUrl;
+        activeQrUrlEl.textContent = cleanUrl;
+        btnDownloadQr.disabled = false;
+        btnCopyPageLink.disabled = false;
+
+        // Tenta gerar com a biblioteca QRCode.js
+        if (typeof QRCode !== 'undefined') {
+          try {
+            new QRCode(qrcodeContainer, {
+              text: cleanUrl,
+              width: 200,
+              height: 200,
+              colorDark: '#006633',
+              colorLight: '#ffffff',
+              correctLevel: cleanUrl.length > 120 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M,
+            });
+            return;
+          } catch (err) {
+            console.warn('Falha no QRCode.js, ativando fallback:', err);
+          }
+        }
+
+        // Fallback automático via api.qrserver.com
+        usingFallbackImage = true;
+        fallbackImgUrl =
+          'https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=006633&bgcolor=ffffff&data=' +
+          encodeURIComponent(cleanUrl);
+
+        const img = document.createElement('img');
+        img.src = fallbackImgUrl;
+        img.alt = 'QR Code para ' + cleanUrl;
+        img.width = 200;
+        img.height = 200;
+        img.className = 'rounded-lg';
+        img.onerror = function () {
+          qrcodeContainer.innerHTML =
+            '<p class="text-xs text-red-600 text-center px-2">Não foi possível carregar o QR Code. Verifique sua conexão.</p>';
+        };
+        qrcodeContainer.appendChild(img);
       }
-    }
 
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
-    }
+      /**
+       * Faz o download do QR Code em PNG com margem branca (quiet zone).
+       */
+      function downloadQRCodePng() {
+        if (!currentQrUrl) return;
 
-    // Inicialização automática
-    (function init() {
-      const currentHref = window.location.href;
-      if (isPublicWebUrl(currentHref)) {
-        setQRCode(currentHref);
-      } else {
-        previewBanner.style.display = 'block';
-        setQRCode('https://pu.ufabc.edu.br/transportes/fretado');
+        // Se estiver usando o fallback externo, abre a imagem para salvar
+        if (usingFallbackImage && fallbackImgUrl) {
+          window.open(fallbackImgUrl, '_blank', 'noopener,noreferrer');
+          showToast('Imagem do QR Code aberta em nova aba!');
+          return;
+        }
+
+        try {
+          const qrCanvas = qrcodeContainer.querySelector('canvas');
+          const qrImg = qrcodeContainer.querySelector('img');
+          const padding = 24;
+
+          if (qrCanvas) {
+            const finalCanvas = document.createElement('canvas');
+            finalCanvas.width = qrCanvas.width + padding * 2;
+            finalCanvas.height = qrCanvas.height + padding * 2;
+            const ctx = finalCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+            ctx.drawImage(qrCanvas, padding, padding);
+
+            const link = document.createElement('a');
+            link.download = 'qrcode-fretado-ufabc.png';
+            link.href = finalCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('QR Code (PNG) baixado!');
+          } else if (qrImg && qrImg.src) {
+            const link = document.createElement('a');
+            link.download = 'qrcode-fretado-ufabc.png';
+            link.href = qrImg.src;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('QR Code (PNG) baixado!');
+          } else {
+            showToast('Gere o QR Code antes de baixar.');
+          }
+        } catch (err) {
+          showToast('Não foi possível baixar o PNG automaticamente.');
+        }
       }
+
+      /**
+       * Exporta o próprio código HTML completo da página como index.html pronto para publicar.
+       */
+      function downloadIndexHtml() {
+        try {
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = 'index.html';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          setTimeout(function () {
+            URL.revokeObjectURL(blobUrl);
+          }, 1500);
+
+          showToast('Arquivo index.html baixado com sucesso!');
+        } catch (err) {
+          showToast('Erro ao gerar o arquivo index.html.');
+        }
+      }
+
+      // Configura os botões discretos de "Copiar link" dentro de cada card
+      const copyButtons = document.querySelectorAll('.btn-copy-item');
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          const urlToCopy = btn.getAttribute('data-copy-url');
+          copyTextToClipboard(urlToCopy, 'Link copiado!');
+        });
+      });
+
+      // Eventos do gerador manual de QR Code (modo preview)
+      btnGenerateQr.addEventListener('click', function () {
+        const val = publishedUrlInput.value.trim();
+        if (!val) {
+          showToast('Cole o link publicado da página primeiro.');
+          return;
+        }
+        renderQRCode(val);
+        showToast('QR Code gerado!');
+      });
+
+      publishedUrlInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          btnGenerateQr.click();
+        }
+      });
+
+      // Eventos dos botões de ação
+      btnDownloadQr.addEventListener('click', downloadQRCodePng);
+      btnCopyPageLink.addEventListener('click', function () {
+        copyTextToClipboard(currentQrUrl, 'Link da página copiado!');
+      });
+      btnDownloadHtml.addEventListener('click', downloadIndexHtml);
+
+      // Inicialização ao carregar a página
+      window.addEventListener('load', function () {
+        const pageUrl = window.location.href;
+
+        if (isPublicUrl(pageUrl)) {
+          // Modo Publicado: gera o QR Code automaticamente para o endereço atual
+          previewWarning.classList.add('hidden');
+          customUrlContainer.classList.add('hidden');
+          exportHtmlBox.classList.add('hidden');
+          renderQRCode(pageUrl);
+        } else {
+          // Modo Preview / Local: exibe aviso, campo de URL e botão de exportar index.html
+          previewWarning.classList.remove('hidden');
+          customUrlContainer.classList.remove('hidden');
+          exportHtmlBox.classList.remove('hidden');
+          renderQRCode('');
+        }
+      });
     })();
   </script>
 </body>
